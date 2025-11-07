@@ -15,12 +15,9 @@ public class Cliente {
         try {
             Socket socket = new Socket();
             socket.connect(dir);
-
             System.out.println("Conectado al servidor");
 
-
             BufferedReader lector = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            String leermensaje;
             PrintWriter escritor = new PrintWriter(socket.getOutputStream(), true);
 
             while (true) {
@@ -31,9 +28,9 @@ public class Cliente {
                 String respuesta = lector.readLine();
                 System.out.println(respuesta);
 
-
-                if (mensaje.equals("adios")) {
+                if (mensaje.equalsIgnoreCase("adios")) {
                     socket.close();
+                    break;
                 }
 
             }
@@ -44,6 +41,8 @@ public class Cliente {
 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
+        } finally {
+            scanner.close();
         }
     }
 }

@@ -10,13 +10,12 @@ public class Servidor {
 
         try {
             InetSocketAddress dir = new InetSocketAddress("localhost", 6666);
-
             ServerSocket servidor = new ServerSocket();
             servidor.bind(dir);
 
             System.out.println("Esperando las conexiones...");
             Socket socket = servidor.accept();
-            System.out.println("Cliente conectado");
+            System.out.println("Cliente conectado: " + socket.getInetAddress());
 
             BufferedReader lector = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter escritor = new PrintWriter(socket.getOutputStream(), true);
@@ -25,8 +24,11 @@ public class Servidor {
             while ((mensaje = lector.readLine()) != null) {
                 System.out.println("Cliente dice: " + mensaje);
                 escritor.println("ECO: " + mensaje);
-            }
 
+                if (mensaje.equalsIgnoreCase("adios")) {
+                    break;
+                }
+            }
             socket.close();
             servidor.close();
             System.out.println("Sevidor cerrado");
